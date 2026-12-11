@@ -1,85 +1,89 @@
-# 🍔 Mariz Hambúrgueres — Site de cardápio e pedidos
+# Mariz Hambúrgueres · site de cardápio e pedidos
 
-Site estático (HTML + CSS + JavaScript puro, sem dependências) com o cardápio completo da Mariz Hambúrgueres, carrinho e envio do pedido pronto para o WhatsApp.
+Site estático (HTML, CSS e JavaScript puro, sem dependências) com o cardápio completo da Mariz Hambúrgueres, montagem do lanche e envio do pedido pronto para o WhatsApp.
 
-**Tudo já vem pronto:** as ilustrações dos hambúrgueres são geradas em SVG (arte original, sem imagens externas) e o deploy no GitHub Pages é automático.
+**Site:** https://murilofeitosa.github.io/mariz-hamburgueres/
 
-## ✨ Recursos
+## Recursos
 
-- Cardápio fiel ao original: 12 tradicionais, 5 premium e 6 adicionais
-- Alternância de preço entre **Pão bola** e **Pão árabe**
-- Ilustração de cada lanche montada de acordo com os ingredientes
-- Modal por item: escolha do pão, adicionais, observações e quantidade
-- Carrinho salvo no navegador, com envio do pedido formatado para o WhatsApp
-- Entrega ou retirada, forma de pagamento e troco
-- Indicador "Aberto agora / Fechado" conforme os horários configurados
-- Responsivo (celular, tablet e desktop), tema preto e dourado
+- Cardápio completo em uma página: 12 tradicionais, 5 premium e 6 adicionais, com barra de categorias fixa que acompanha a rolagem
+- Busca instantânea (ignora acentos: "file" encontra "Filé Mignon")
+- Preços para **pão bola** ou **pão árabe**, com o preço do outro pão sempre visível
+- Ilustração de cada lanche montada a partir dos ingredientes (SVG original, sem fotos externas)
+- Janela de personalização: pão, adicionais, observações e quantidade (vira "bottom sheet" no celular)
+- Pedido salvo no navegador, barra "Ver pedido" fixa no celular
+- Checkout com entrega ou retirada, forma de pagamento, troco validado e chave Pix opcional
+- Nome e endereço do cliente lembrados para o próximo pedido
+- Status "Aberto até…" / "Abre amanhã às…" calculado pelos horários configurados, com aviso no pedido quando está fechado
+- Mensagem do WhatsApp formatada com itens, adicionais, observações, subtotal, entrega e total
+- Acessível: navegação por teclado, foco visível, diálogos nativos, respeita "reduzir movimento"
+- SEO: dados estruturados de restaurante (Google), prévia de link para WhatsApp/Instagram, ícone de app
+- Fontes hospedadas no próprio site (Fraunces e Manrope, licença OFL): sem depender do Google Fonts
 
-## 🔧 Antes de publicar (importante!)
+## Antes de publicar
 
-Edite **`js/config.js`** e troque os dados de exemplo:
+Edite **`js/config.js`**:
 
 | Campo | O que colocar |
 |-------|---------------|
-| `whatsapp` | Número real, formato `55` + DDD + número (ex.: `5588912345678`) |
+| `whatsapp` | Número real: `55` + DDD + número (ex.: `5588912345678`) |
 | `whatsappExibicao` | Como o número aparece no site |
-| `endereco` / `cidade` / `mapsLink` | Endereço real (deixe `""` para ocultar) |
+| `endereco` / `cidade` / `mapsLink` | Endereço real (`""` oculta). Sem `mapsLink`, o site gera um link de busca no Google Maps |
 | `instagram` | Usuário sem `@` (opcional) |
-| `horarios` | Dias e horários de funcionamento |
-| `taxaEntrega` | Valor fixo ou `0` para "a combinar" |
+| `horarios` | Dias e horários; pode passar da meia-noite |
+| `taxaEntrega` | Valor fixo, ou `0` para "a combinar" |
+| `formasPagamento` | Lista exibida no checkout |
+| `pixChave` | Chave Pix mostrada quando o cliente escolhe Pix (opcional) |
+| `siteUrl` | Endereço final do site |
 
-Para alterar **preços ou itens**, edite `js/data.js`.
+Para alterar **preços ou itens**, edite `js/data.js`. Para mudar quais lanches aparecem em "Mais pedidos", use `destaque: true`.
 
-## 🚀 Publicar no GitHub Pages
+> Se mudar o endereço do site, atualize também as tags `og:url`, `og:image` e `canonical` no `index.html`.
 
-1. Crie um repositório no GitHub (ex.: `mariz-hamburgueres`).
-2. Envie os arquivos:
-   ```bash
-   git init
-   git add .
-   git commit -m "Site Mariz Hambúrgueres"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/mariz-hamburgueres.git
-   git push -u origin main
-   ```
-3. No GitHub, vá em **Settings → Pages → Build and deployment → Source** e escolha **GitHub Actions**.
-4. Pronto: a cada `push` na branch `main` o site é publicado em  
-   `https://SEU-USUARIO.github.io/mariz-hamburgueres/`
+## Publicar no GitHub Pages
 
-> Alternativa sem Actions: em **Settings → Pages** escolha *Deploy from a branch* → `main` / `(root)`.
+O workflow `.github/workflows/pages.yml` publica o site a cada `push` na `main`.
 
-## 📁 Estrutura
+Em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**.
+
+> Importante: envie as pastas pelo `git` (ou arrastando a **pasta inteira** no GitHub). Criar arquivos com "Add file → Create new file" usando nomes como `assets/img` gera um arquivo em vez de uma pasta, e as imagens somem.
+
+## Estrutura
 
 ```
 mariz-hamburgueres/
 ├── index.html
+├── manifest.webmanifest
 ├── css/style.css
 ├── js/
 │   ├── config.js        ← dados do estabelecimento (EDITE)
 │   ├── data.js          ← cardápio e preços
 │   ├── burger-art.js    ← gerador das ilustrações SVG
-│   └── app.js           ← carrinho, modal, WhatsApp
-├── assets/img/          ← logo, favicon, imagens de destaque e og-image
-├── tools/build-images.js← regenera as imagens estáticas (opcional)
+│   └── app.js           ← cardápio, pedido, WhatsApp
+├── assets/
+│   ├── img/             ← marca, favicon, ícones e prévia de compartilhamento
+│   └── fonts/           ← Fraunces e Manrope (OFL)
+├── tools/
+│   ├── build-images.js  ← regenera os SVG de assets/img
+│   └── og-image.html    ← arte da prévia de compartilhamento (1200×630)
 └── .github/workflows/pages.yml
 ```
 
-## 🖼️ Regenerar imagens (opcional)
+## Regenerar imagens
 
 ```bash
 node tools/build-images.js
+# prévia de compartilhamento (precisa de um servidor local rodando na raiz):
+npx playwright screenshot --viewport-size=1200,630 http://localhost:8000/tools/og-image.html assets/img/og-image.png
 ```
 
-As imagens em `assets/img/` (SVG) são recriadas. O `og-image.png` (prévia de compartilhamento) e o `apple-touch-icon.png` já estão incluídos.
-
-## 🧪 Testar localmente
-
-Basta abrir o `index.html` no navegador, ou rodar um servidor local:
+## Testar localmente
 
 ```bash
 python3 -m http.server 8000
+# abra http://localhost:8000
 ```
 
-## 📝 Licença
+## Licença
 
-Uso livre para a Mariz Hambúrgueres.
+Uso livre para a Mariz Hambúrgueres. Fontes sob SIL Open Font License (veja `assets/fonts/`). Ícones: Lucide (ISC).
